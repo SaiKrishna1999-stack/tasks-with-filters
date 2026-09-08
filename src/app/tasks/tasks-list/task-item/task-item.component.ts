@@ -1,8 +1,8 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
-import { Task, TaskStatus } from '../../task.model';
-import { TaskService } from '../../task.service';
+import { TASK_STATUS_OPTIONS_TOKEN ,Task , TaskStatus } from '../../task.model';
+import { TaskServiceToken } from '../../../../main';
 
 @Component({
   selector: 'app-task-item',
@@ -12,8 +12,9 @@ import { TaskService } from '../../task.service';
   styleUrl: './task-item.component.css',
 })
 export class TaskItemComponent {
-  taskService = inject(TaskService);
+  taskService = inject(TaskServiceToken);
   task = input.required<Task>();
+  taskStatusOptions = inject(TASK_STATUS_OPTIONS_TOKEN);
   taskStatus = computed(() => {
     switch (this.task().status) {
       case 'OPEN':
